@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account and game stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "credits": { "type": "number" },
+        "xp": { "type": "number" },
+        "rank": { "type": "string" },
+        "groups": { "type": "array" },
+        "friends": { "type": "array" },
+        "ownedReactions": { "type": "array" }
+      },
+      "required": ["uid", "username", "email", "credits", "xp"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Social group for betting and chat",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "members": { "type": "array" }
+      },
+      "required": ["id", "name", "creatorId", "inviteCode"]
+    },
+    "Bet": {
+      "title": "Bet",
+      "description": "A prediction bet",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "type": { "type": "string", "enum": ["BET", "VOTE"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "ENDED", "CANCELLED"] },
+        "endTime": { "type": "string" },
+        "reactions": { "type": "object" }
+      },
+      "required": ["id", "title", "creatorId", "type", "status", "endTime"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    },
+    "/groups/{groupId}": {
+      "schema": "Group",
+      "description": "Groups"
+    },
+    "/groups/{groupId}/messages/{messageId}": {
+      "schema": "object",
+      "description": "Group chat messages"
+    },
+    "/bets/{betId}": {
+      "schema": "Bet",
+      "description": "Global and group bets"
+    },
+    "/userBets/{userBetId}": {
+      "schema": "object",
+      "description": "Individual user bets/votes"
+    },
+    "/shopItems/{itemId}": {
+      "schema": "object",
+      "description": "Items available in the shop"
+    },
+    "/gifts/{giftId}": {
+      "schema": "object",
+      "description": "Gifts sent between users"
+    },
+    "/friendRequests/{requestId}": {
+      "schema": "object",
+      "description": "Friend requests between users"
+    },
+    "/privateMessages/{messageId}": {
+      "schema": "object",
+      "description": "Private messages between friends"
+    }
+  }
+}
